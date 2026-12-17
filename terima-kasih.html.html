@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terima Kasih — Case Rawuh</title>
+    
+    <!-- Memuat Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Kustom Tailwind & Gaya Dasar (Sama Persis dengan kerangka.html) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        bata: '#9A3412',      // Merah bata: HANYA untuk tombol utama dan judul
+                        krem: '#FFF8EE',      // Krem: Latar belakang utama
+                        cokelat: '#1C1917',   // Cokelat tua: Teks utama & latar footer
+                    },
+                    maxWidth: {
+                        'kontainer': '1100px', // Lebar maksimal isi di laptop 1100px
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pengaturan Dasar Tipografi & Warna */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFF8EE;
+            color: #1C1917;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Judul menggunakan warna merah bata dan tebal */
+        h1, h2, h3, .judul-bata {
+            color: #9A3412;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        /* Jarak antarbagian: 40px di HP, 64px di laptop */
+        .jarak-bagian {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+        @media (min-width: 768px) {
+            .jarak-bagian {
+                padding-top: 64px;
+                padding-bottom: 64px;
+            }
+        }
+
+        /* Komponen Kartu: latar putih, sudut membulat 16px, bayangan tipis */
+        .kartu-standar {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+            padding: 24px;
+        }
+        @media (min-width: 768px) {
+            .kartu-standar {
+                padding: 32px;
+            }
+        }
+
+        /* Tombol Utama: latar merah bata, teks putih tebal, tinggi min 48px */
+        .tombol-utama {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #9A3412;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 16px;
+            min-height: 48px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+            cursor: pointer;
+        }
+        .tombol-utama:hover {
+            opacity: 0.92;
+        }
+
+        /* Tombol Kedua: garis tepi merah bata, latar putih */
+        .tombol-kedua {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #FFFFFF;
+            color: #9A3412;
+            border: 2px solid #9A3412;
+            font-weight: 700;
+            font-size: 16px;
+            min-height: 48px;
+            padding: 10px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+        .tombol-kedua:hover {
+            background-color: #FFF8EE;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         1. KEPALA HALAMAN (SAMA PERSIS DENGAN KERANGKA)
+         ========================================================= -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-kontainer mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Nama Bisnis di Kiri -->
+                <a href="index.html" class="text-xl md:text-2xl font-extrabold tracking-tight text-cokelat hover:opacity-80">
+                    Case Rawuh
+                </a>
+
+                <!-- Menu Layar Laptop (Berjajar di Kanan) -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="Navigasi Utama">
+                    <a href="harga.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Harga Reseller</a>
+                    <a href="cara-reseller.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Cara Jadi Reseller</a>
+                    <a href="varian.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Varian</a>
+                    <a href="tentang.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Tentang Kami</a>
+                </nav>
+
+                <!-- Tombol Hamburger untuk Layar HP (Ikon Tiga Garis SVG) -->
+                <button id="tombol-menu-hp" type="button" class="md:hidden inline-flex items-center justify-center p-3 rounded-xl text-cokelat hover:bg-krem focus:outline-none" aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu navigasi">
+                    <svg id="ikon-buka" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="ikon-tutup" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Layar HP (Membuka ke bawah, selebar layar) -->
+        <nav id="menu-hp" class="hidden md:hidden bg-white border-t border-stone-200 w-full" aria-label="Navigasi Mobile">
+            <div class="px-4 pt-2 pb-5 space-y-1 flex flex-col">
+                <a href="harga.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Harga Reseller</a>
+                <a href="cara-reseller.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Cara Jadi Reseller</a>
+                <a href="varian.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Varian</a>
+                <a href="tentang.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Tentang Kami</a>
+                
+                <div class="pt-3">
+                    <a href="terima-kasih.html" class="tombol-utama w-full">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        <span>Pesan lewat WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         AREA KONTEN UTAMA TERIMA KASIH
+         Satu kolom sempit di tengah pada layar laptop (max-w-xl)
+         ========================================================= -->
+    <main class="flex-grow flex items-center">
+        <div class="max-w-kontainer w-full mx-auto px-4 sm:px-6 jarak-bagian">
+            <div class="max-w-xl mx-auto space-y-6 md:space-y-8">
+                
+                <!-- 2. Judul & Kalimat Konfirmasi -->
+                <div class="space-y-3">
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl">
+                        Terima kasih, pesan Anda sudah kami terima
+                    </h1>
+                    <p class="text-base md:text-lg text-cokelat">
+                        Kami membalas lewat WhatsApp pukul 08.00–20.00.
+                    </p>
+                </div>
+
+                <!-- 3. Kotak Bergaris Tepi (Keterangan Prototipe) -->
+                <div class="kartu-standar border-2 border-stone-300 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-krem flex items-center justify-center text-cokelat flex-shrink-0">
+                        <!-- Ikon Garis Sederhana: Informasi -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-base text-cokelat">
+                        Ini prototipe tugas kuliah. Tidak ada pesan yang benar-benar terkirim.
+                    </p>
+                </div>
+
+                <!-- 4. Tombol Kedua "Kembali ke Beranda" -->
+                <div class="pt-2">
+                    <a href="index.html" class="tombol-kedua w-full sm:w-auto">
+                        <span>Kembali ke Beranda</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         5. KAKI HALAMAN (SAMA PERSIS DENGAN KERANGKA)
+         ========================================================= -->
+    <footer class="bg-cokelat text-krem py-10">
+        <div class="max-w-kontainer mx-auto px-4 sm:px-6 text-center space-y-2 text-base">
+            <p class="font-semibold">Case Rawuh · Workshop: Jl. Contoh Raya No. 7, Semarang (contoh)</p>
+            <p>Balas WhatsApp pukul 08.00–20.00</p>
+            <p class="text-sm opacity-85 pt-2">Prototipe proyek kuliah Web Development Lab. Bisnis bersifat fiktif.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         SKRIP INTERAKSI MENU HP (SAMA PERSIS DENGAN KERANGKA)
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tombolMenu = document.getElementById('tombol-menu-hp');
+            const menuHp = document.getElementById('menu-hp');
+            const ikonBuka = document.getElementById('ikon-buka');
+            const ikonTutup = document.getElementById('ikon-tutup');
+
+            if (tombolMenu && menuHp) {
+                tombolMenu.addEventListener('click', function () {
+                    const sedangTerbuka = tombolMenu.getAttribute('aria-expanded') === 'true';
+                    
+                    tombolMenu.setAttribute('aria-expanded', !sedangTerbuka);
+                    menuHp.classList.toggle('hidden');
+                    ikonBuka.classList.toggle('hidden');
+                    ikonTutup.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

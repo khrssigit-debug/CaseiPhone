@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5FLMRJBD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Rawuh — Grosir Case iPhone Rumahan Semarang</title>
+    
+    <!-- Memuat Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Kustom Tailwind & Gaya Dasar (Sama Persis dengan kerangka.html) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        bata: '#9A3412',      // Merah bata: HANYA untuk tombol utama dan judul
+                        krem: '#FFF8EE',      // Krem: Latar belakang utama
+                        cokelat: '#1C1917',   // Cokelat tua: Teks utama & latar footer
+                    },
+                    maxWidth: {
+                        'kontainer': '1100px', // Lebar maksimal isi di laptop 1100px
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pengaturan Dasar Tipografi & Warna */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFF8EE;
+            color: #1C1917;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Judul menggunakan warna merah bata dan tebal */
+        h1, h2, h3, .judul-bata {
+            color: #9A3412;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        /* Jarak antarbagian: 40px di HP, 64px di laptop */
+        .jarak-bagian {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+        @media (min-width: 768px) {
+            .jarak-bagian {
+                padding-top: 64px;
+                padding-bottom: 64px;
+            }
+        }
+
+        /* Komponen Kartu: latar putih, sudut membulat 16px, bayangan tipis */
+        .kartu-standar {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+            padding: 24px;
+        }
+        @media (min-width: 768px) {
+            .kartu-standar {
+                padding: 32px;
+            }
+        }
+
+        /* Tombol Utama: latar merah bata, teks putih tebal, tinggi min 48px */
+        .tombol-utama {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #9A3412;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 16px;
+            min-height: 48px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+            cursor: pointer;
+        }
+        .tombol-utama:hover {
+            opacity: 0.92;
+        }
+
+        /* Tombol Kedua: garis tepi merah bata, latar putih */
+        .tombol-kedua {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #FFFFFF;
+            color: #9A3412;
+            border: 2px solid #9A3412;
+            font-weight: 700;
+            font-size: 16px;
+            min-height: 48px;
+            padding: 10px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+        .tombol-kedua:hover {
+            background-color: #FFF8EE;
+        }
+
+        /* Pengaturan Gambar & Keterangan Foto */
+        .wadah-foto img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+            object-fit: cover;
+        }
+        .keterangan-foto {
+            font-size: 13px;
+            color: #57534E;
+            margin-top: 8px;
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         1. KEPALA HALAMAN (SAMA PERSIS DENGAN KERANGKA)
+         ========================================================= -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-kontainer mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Nama Bisnis di Kiri -->
+                <a href="index.html" class="text-xl md:text-2xl font-extrabold tracking-tight text-cokelat hover:opacity-80">
+                    Case Rawuh
+                </a>
+
+                <!-- Menu Layar Laptop (Berjajar di Kanan) -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="Navigasi Utama">
+                    <a href="harga.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Harga Reseller</a>
+                    <a href="cara-reseller.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Cara Jadi Reseller</a>
+                    <a href="varian.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Varian</a>
+                    <a href="tentang.html" class="text-base font-semibold text-cokelat hover:text-bata transition-colors">Tentang Kami</a>
+                </nav>
+
+                <!-- Tombol Hamburger untuk Layar HP (Ikon Tiga Garis SVG) -->
+                <button id="tombol-menu-hp" type="button" class="md:hidden inline-flex items-center justify-center p-3 rounded-xl text-cokelat hover:bg-krem focus:outline-none" aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu navigasi">
+                    <svg id="ikon-buka" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="ikon-tutup" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Layar HP (Membuka ke bawah, selebar layar) -->
+        <nav id="menu-hp" class="hidden md:hidden bg-white border-t border-stone-200 w-full" aria-label="Navigasi Mobile">
+            <div class="px-4 pt-2 pb-5 space-y-1 flex flex-col">
+                <a href="harga.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Harga Reseller</a>
+                <a href="cara-reseller.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Cara Jadi Reseller</a>
+                <a href="varian.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Varian</a>
+                <a href="tentang.html" class="block px-3 py-3 rounded-xl text-base font-semibold text-cokelat hover:bg-krem">Tentang Kami</a>
+                
+                <div class="pt-3">
+                    <a href="terima-kasih.html" class="tombol-utama w-full">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        <span>Pesan lewat WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         AREA KONTEN UTAMA BERANDA
+         ========================================================= -->
+    <main class="flex-grow">
+
+        <!-- =====================================================
+             2 & 3. LAYAR PERTAMA (HERO SECTION)
+             Judul, kalimat, tombol utama + tautan harga (terlihat tanpa gulir di HP),
+             dan foto produk di samping kanan (laptop) / bawah (HP).
+             ===================================================== -->
+        <section class="pt-7 pb-10 md:py-16">
+            <div class="max-w-kontainer mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+                    
+                    <!-- Kolom Teks & Tombol (Kiri di Laptop, Atas di HP) -->
+                    <div class="md:col-span-6 space-y-4 md:space-y-5">
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl tracking-tight">
+                            Case iPhone rumahan Semarang untuk rak toko aksesoris Anda
+                        </h1>
+                        
+                        <p class="text-base md:text-lg text-cokelat">
+                            Harga grosir, izin usaha, dan cara pesan bisa Anda lihat sendiri, tanpa harus bertanya dulu.
+                        </p>
+
+                        <!-- 3. Tombol Utama & Tautan "Lihat harga per dus" (Terlihat di layar pertama HP tanpa gulir) -->
+                        <div class="pt-1 flex flex-col items-start gap-3">
+                            <a href="terima-kasih.html" class="tombol-utama w-full sm:w-auto">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                </svg>
+                                <span>Pesan lewat WhatsApp</span>
+                            </a>
+                            
+                            <a href="harga.html" class="inline-flex items-center gap-1.5 text-base font-bold text-cokelat underline decoration-2 underline-offset-4 hover:text-bata py-1">
+                                <span>Lihat harga per dus</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Foto Produk (Kanan di Laptop, Bawah di HP) -->
+                    <div class="md:col-span-6">
+                        <div class="wadah-foto">
+                            <img 
+                                src="foto/fotoberanda.jpg" 
+                                alt="Empat warna case iPhone rumahan Case Rawuh di atas meja kayu" 
+                                class="aspect-[4/3] bg-stone-200"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x600/E7E5E4/1C1917?text=foto/fotoberanda.jpg';"
+                            >
+                            <span class="keterangan-foto">Foto ilustrasi</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4. TIGA ALASAN MEMILIH CASE RAWUH
+             Laptop: 3 kolom; HP: bersusun
+             ===================================================== -->
+        <section class="jarak-bagian">
+            <div class="max-w-kontainer mx-auto px-4 sm:px-6 space-y-6 md:space-y-8">
+                <h2 class="text-2xl md:text-3xl">
+                    Kenapa toko aksesoris memilih Case Rawuh
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+                    
+                    <!-- Kartu 1: Berizin Usaha -->
+                    <div class="kartu-standar space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-krem flex items-center justify-center text-cokelat">
+                            <!-- Ikon Garis Sederhana: Dokumen / Sertifikat -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg md:text-xl">Berizin NIB &amp; SNI</h3>
+                        <p class="text-base text-cokelat">
+                            Nomornya tertulis di halaman Tentang Kami.
+                        </p>
+                    </div>
+
+                    <!-- Kartu 2: Material Awet Tidak Menguning -->
+                    <div class="kartu-standar space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-krem flex items-center justify-center text-cokelat">
+                            <!-- Ikon Garis Sederhana: Perisai Perlindungan / Ketahanan -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg md:text-xl">Bahan tahan lama &amp; anti-kuning</h3>
+                        <p class="text-base text-cokelat">
+                            Tidak cepat kusam atau rusak di rak toko.
+                        </p>
+                    </div>
+
+                    <!-- Kartu 3: Minimal 1 Dus Campur -->
+                    <div class="kartu-standar space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-krem flex items-center justify-center text-cokelat">
+                            <!-- Ikon Garis Sederhana: Kotak Dus -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg md:text-xl">Minimal 1 dus, boleh campur varian</h3>
+                        <p class="text-base text-cokelat">
+                            Tidak perlu menumpuk stok satu model atau warna.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             5. EMPAT VARIAN PRODUK
+             Laptop: 4 kolom; HP: 2 kolom
+             ===================================================== -->
+        <section class="jarak-bagian">
+            <div class="max-w-kontainer mx-auto px-4 sm:px-6 space-y-6 md:space-y-8">
+                <h2 class="text-2xl md:text-3xl">
+                    Empat varian
+                </h2>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    
+                    <!-- Varian 1 -->
+                    <div class="kartu-standar !p-4 sm:!p-5 flex flex-col justify-between space-y-3">
+                        <div class="wadah-foto">
+                            <img 
+                                src="foto/varian-silikon.jpg" 
+                                alt="Case iPhone Silikon Lembut warna krem dan cokelat" 
+                                class="aspect-square bg-stone-200"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/E7E5E4/1C1917?text=Silikon+Lembut';"
+                            >
+                            <span class="keterangan-foto">Foto ilustrasi</span>
+                        </div>
+                        <div class="space-y-1 pt-1">
+                            <h3 class="text-base sm:text-lg">Silikon Lembut</h3>
+                            <p class="text-sm sm:text-base text-cokelat">Ketebalan 2 dari 5</p>
+                        </div>
+                    </div>
+
+                    <!-- Varian 2 -->
+                    <div class="kartu-standar !p-4 sm:!p-5 flex flex-col justify-between space-y-3">
+                        <div class="wadah-foto">
+                            <img 
+                                src="foto/varian-bening.jpg" 
+                                alt="Case iPhone Bening Tahan Bentur dengan pinggiran kokoh" 
+                                class="aspect-square bg-stone-200"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/E7E5E4/1C1917?text=Bening+Kokoh';"
+                            >
+                            <span class="keterangan-foto">Foto ilustrasi</span>
+                        </div>
+                        <div class="space-y-1 pt-1">
+                            <h3 class="text-base sm:text-lg">Bening Kokoh</h3>
+                            <p class="text-sm sm:text-base text-cokelat">Ketebalan 3 dari 5</p>
+                        </div>
+                    </div>
+
+                    <!-- Varian 3 -->
+                    <div class="kartu-standar !p-4 sm:!p-5 flex flex-col justify-between space-y-3">
+                        <div class="wadah-foto">
+                            <img 
+                                src="foto/varian-kulit.jpg" 
+                                alt="Case iPhone Kulit Sintetis warna cokelat tua" 
+                                class="aspect-square bg-stone-200"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/E7E5E4/1C1917?text=Kulit+Matte';"
+                            >
+                            <span class="keterangan-foto">Foto ilustrasi</span>
+                        </div>
+                        <div class="space-y-1 pt-1">
+                            <h3 class="text-base sm:text-lg">Kulit Matte</h3>
+                            <p class="text-sm sm:text-base text-cokelat">Ketebalan 3 dari 5</p>
+                        </div>
+                    </div>
+
+                    <!-- Varian 4 -->
+                    <div class="kartu-standar !p-4 sm:!p-5 flex flex-col justify-between space-y-3">
+                        <div class="wadah-foto">
+                            <img 
+                                src="foto/varian-pelindung.jpg" 
+                                alt="Case iPhone Pelindung Ekstra untuk perlindungan sudut maksimal" 
+                                class="aspect-square bg-stone-200"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/E7E5E4/1C1917?text=Pelindung+Ekstra';"
+                            >
+                            <span class="keterangan-foto">Foto ilustrasi</span>
+                        </div>
+                        <div class="space-y-1 pt-1">
+                            <h3 class="text-base sm:text-lg">Pelindung Ekstra</h3>
+                            <p class="text-sm sm:text-base text-cokelat">Ketebalan 4 dari 5</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             6. KOTAK RINGKASAN HARGA & TOMBOL KEDUA
+             ===================================================== -->
+        <section class="jarak-bagian">
+            <div class="max-w-kontainer mx-auto px-4 sm:px-6">
+                <div class="kartu-standar flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div class="space-y-2">
+                        <h2 class="text-xl sm:text-2xl md:text-3xl">
+                            Rp21.000 per buah, minimal 1 dus isi 24 (contoh)
+                        </h2>
+                        <p class="text-base text-cokelat">
+                            Total Rp504.000 per dus (contoh). Harga jual eceran yang disarankan Rp28.000 per buah.
+                        </p>
+                    </div>
+                    
+                    <div class="flex-shrink-0">
+                        <a href="harga.html" class="tombol-kedua w-full md:w-auto">
+                            <span>Lihat hitungan untungnya</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         7. KAKI HALAMAN (SAMA PERSIS DENGAN KERANGKA)
+         ========================================================= -->
+    <footer class="bg-cokelat text-krem py-10">
+        <div class="max-w-kontainer mx-auto px-4 sm:px-6 text-center space-y-2 text-base">
+            <p class="font-semibold">Case Rawuh · Workshop: Jl. Contoh Raya No. 7, Semarang (contoh)</p>
+            <p>Balas WhatsApp pukul 08.00–20.00</p>
+            <p class="text-sm opacity-85 pt-2">Prototipe proyek kuliah Web Development Lab. Bisnis bersifat fiktif.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         SKRIP INTERAKSI MENU HP (SAMA PERSIS DENGAN KERANGKA)
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tombolMenu = document.getElementById('tombol-menu-hp');
+            const menuHp = document.getElementById('menu-hp');
+            const ikonBuka = document.getElementById('ikon-buka');
+            const ikonTutup = document.getElementById('ikon-tutup');
+
+            if (tombolMenu && menuHp) {
+                tombolMenu.addEventListener('click', function () {
+                    const sedangTerbuka = tombolMenu.getAttribute('aria-expanded') === 'true';
+                    
+                    tombolMenu.setAttribute('aria-expanded', !sedangTerbuka);
+                    menuHp.classList.toggle('hidden');
+                    ikonBuka.classList.toggle('hidden');
+                    ikonTutup.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
